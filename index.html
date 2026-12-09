@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas.exe - English Worksheet B2</title>
+<style>
+:root{--bg:#0b1d2e;--card:#112c43;--card2:#173a58;--txt:#eaf4ff;--mut:#9fb8cf;--red:#ff5b6e;--green:#4fe3a1;--gold:#ffd166;--blue:#6cc4ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(#0b1d2e,#0f2a40 60%,#12334d);color:var(--txt);line-height:1.5;min-height:100vh}
+.wrap{max-width:860px;margin:0 auto;padding:16px 16px 60px;position:relative;z-index:2}
+header{text-align:center;padding:24px 8px 8px}
+header h1{font-family:Consolas,"Courier New",monospace;font-size:clamp(26px,5vw,40px);margin:0;color:var(--green)}
+header h1 span{color:var(--red)}
+header p{color:var(--mut);margin:6px 0 0}
+.name{display:flex;gap:10px;align-items:center;justify-content:center;margin:14px 0;flex-wrap:wrap}
+.name input{padding:9px 12px;border-radius:8px;border:2px solid var(--card2);background:var(--card);color:var(--txt);font-size:16px;min-width:240px}
+.hud{position:sticky;top:0;z-index:10;background:rgba(11,29,46,.96);backdrop-filter:blur(6px);border:2px solid var(--card2);border-radius:14px;padding:10px 14px;margin:10px 0 18px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.hud .sc{font-family:Consolas,monospace;font-size:20px}
+.hud .sc b{color:var(--gold);font-size:26px}
+.pbar{flex:1;min-width:140px;height:12px;background:var(--card);border-radius:8px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .4s}
+.rank{font-weight:700;color:var(--gold)}
+.small{font-size:13px;color:var(--mut)}
+.card{background:var(--card);border:2px solid var(--card2);border-radius:16px;padding:18px;margin-bottom:20px}
+.card h2{margin:0 0 4px;font-size:21px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card h2 .n{background:var(--red);color:#fff;border-radius:50%;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.card h2 small{font-size:12px;font-weight:600;color:var(--blue);background:var(--card2);padding:2px 9px;border-radius:20px}
+.inst{color:var(--mut);margin:2px 0 12px}
+.item{position:relative;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 40px 10px 12px;margin-bottom:8px;background:var(--card2);border:2px solid transparent;border-radius:10px}
+.item.ok{border-color:var(--green)}
+.item.bad{border-color:var(--red)}
+.mk{position:absolute;right:12px;top:10px;font-size:20px;font-weight:700}
+.item.ok .mk::after{content:"\2714";color:var(--green)}
+.item.bad .mk::after{content:"\2716";color:var(--red)}
+.num{background:var(--bg);border-radius:6px;padding:0 8px;font-family:Consolas,monospace;color:var(--gold)}
+.def{flex:1 1 240px}
+select,input[type=text]{padding:8px 10px;border-radius:8px;border:2px solid #2b5679;background:var(--bg);color:var(--txt);font-size:16px;max-width:100%}
+select:focus,input[type=text]:focus,textarea:focus{outline:2px solid var(--blue)}
+.item select.long{width:100%}
+.bug{font-family:Consolas,"Courier New",monospace;background:#2a1520;color:#ff9aa7;border-left:4px solid var(--red);padding:6px 10px;border-radius:6px;width:100%}
+.bug::before{content:"// bug: "}
+.text{background:var(--bg);border-left:4px solid var(--blue);padding:12px 14px;border-radius:8px;margin-bottom:12px}
+.tf{display:flex;gap:14px}
+.tf label{cursor:pointer;background:var(--bg);padding:4px 12px;border-radius:20px;border:2px solid #2b5679}
+.tf input{margin-right:6px}
+.wb{width:100%}
+.wb .line{min-height:46px;background:var(--bg);border:2px dashed #2b5679;border-radius:8px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.wb .ph{color:var(--mut);font-size:14px;padding-left:4px}
+.wb .bank{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{border:0;border-radius:8px;padding:6px 12px;font-size:16px;cursor:pointer;background:var(--blue);color:#06233a;font-weight:600}
+.chip.on{background:var(--gold)}
+.mini{background:transparent;border:1px solid #2b5679;color:var(--mut);border-radius:6px;padding:2px 10px;cursor:pointer}
+.coded{font-family:Consolas,monospace;font-size:20px;letter-spacing:2px;color:var(--green);background:var(--bg);padding:2px 10px;border-radius:6px}
+.hint{color:var(--mut);font-size:14px}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}
+.btn{background:var(--green);color:#052b1b;border:0;border-radius:10px;padding:10px 18px;font-size:16px;font-weight:700;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:transparent;border:2px solid #2b5679;color:var(--mut)}
+.fb{font-weight:600}
+.fb.good{color:var(--green)}
+.fb.mid{color:var(--gold)}
+.fb.low{color:var(--red)}
+textarea{width:100%;min-height:150px;padding:12px;border-radius:10px;border:2px solid #2b5679;background:var(--bg);color:var(--txt);font-size:16px;font-family:inherit;resize:vertical}
+.wc{font-family:Consolas,monospace}
+.wc.okc{color:var(--green)}
+.wc.bad{color:var(--red)}
+ul.check{margin:6px 0 10px;padding-left:20px;color:var(--mut)}
+.flake{position:fixed;top:-20px;color:#fff;opacity:.7;pointer-events:none;z-index:1;animation:fall linear infinite;user-select:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.flake{display:none}}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:20px}
+@media print{.flake,.hud{display:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>&gt; Christmas<span>.exe</span> &#127876;</h1>
+  <p>English worksheet &middot; Level B2 &middot; IT students</p>
+  <div class="name"><label for="name">Your name:</label><input id="name" type="text" placeholder="Write your name here" autocomplete="off"></div>
+</header>
+
+<div class="hud">
+  <div class="sc">Score: <b id="score">0</b> / <span id="max">33</span></div>
+  <div class="pbar"><i id="pbar"></i></div>
+  <div>Level: <span class="rank" id="rank">&#127873; Junior Elf</span></div>
+  <div class="small">Tasks checked: <span id="nchk">0</span>/6</div>
+  <button class="btn" id="saveBtn" type="button">&#128190; Save my answers</button>
+</div>
+<div class="small" id="msg" style="margin:-8px 0 14px;min-height:18px;text-align:right"></div>
+
+<noscript><p>Please turn on JavaScript to use this worksheet.</p></noscript>
+
+<section class="card" id="t1">
+  <h2><span class="n">1</span>Festive Tech Vocabulary <small>Vocabulary</small></h2>
+  <p class="inst">Match each definition with the correct word. Two words are extra.</p>
+  <div id="items-t1"></div>
+  <div class="bar"><button class="btn" type="button" data-check="t1">Check &#10004;</button><span class="fb" id="fb-t1"></span></div>
+</section>
+
+<section class="card" id="t2">
+  <h2><span class="n">2</span>Fill in the Gap <small>Grammar</small></h2>
+  <p class="inst">Choose the correct word or phrase for each sentence.</p>
+  <div id="items-t2"></div>
+  <div class="bar"><button class="btn" type="button" data-check="t2">Check &#10004;</button><span class="fb" id="fb-t2"></span></div>
+</section>
+
+<section class="card" id="t3">
+  <h2><span class="n">3</span>Debug the Sentence <small>Grammar</small></h2>
+  <p class="inst">Every sentence has one bug (a mistake). Choose the fixed version.</p>
+  <div id="items-t3"></div>
+  <div class="bar"><button class="btn" type="button" data-check="t3">Check &#10004;</button><span class="fb" id="fb-t3"></span></div>
+</section>
+
+<section class="card" id="t4">
+  <h2><span class="n">4</span>Rebuild the Code <small>Word order</small></h2>
+  <p class="inst">The words are in the wrong order. Tap the words to build the correct sentence. Tap a word in the yellow line to remove it.</p>
+  <div id="items-t4"></div>
+  <div class="bar"><button class="btn" type="button" data-check="t4">Check &#10004;</button><span class="fb" id="fb-t4"></span></div>
+</section>
+
+<section class="card" id="t5">
+  <h2><span class="n">5</span>The Digital Christmas <small>Reading</small></h2>
+  <p class="inst">Read the text. Then choose True or False.</p>
+  <div class="text">
+    Christmas has gone digital. According to a recent survey, nearly 60% of young people in Europe now send their greetings by messaging app rather than by post, and a growing number of families open their gifts in front of a webcam when relatives live abroad. Online shopping has also changed dramatically: retailers report that most of their December orders arrive from mobile phones, which has forced them to simplify their websites. However, the boom has brought risks. Cybersecurity experts warn that scams multiply in the weeks before 25 December, with fake delivery messages being the most common trick. Some companies have responded by training customers to check web addresses carefully. Meanwhile, a few critics argue that technology is spoiling the spirit of the holiday, claiming that people spend more time looking at screens than talking to each other. Supporters, on the other hand, believe that video calls bring distant families closer than ever.
+  </div>
+  <div id="items-t5"></div>
+  <div class="bar"><button class="btn" type="button" data-check="t5">Check &#10004;</button><span class="fb" id="fb-t5"></span></div>
+</section>
+
+<section class="card" id="t6">
+  <h2><span class="n">6</span>Code Breaker <small>Bonus puzzle</small></h2>
+  <p class="inst">These tech words are hidden with a Caesar cipher: every letter moves <b>5 places forward</b> in the alphabet (A &rarr; F, B &rarr; G ...). To decode, move each letter <b>5 places back</b>. Example: <span class="coded">Jsyjw</span> = <b>Enter</b>.</p>
+  <div id="items-t6"></div>
+  <div class="bar"><button class="btn" type="button" data-check="t6">Check &#10004;</button><span class="fb" id="fb-t6"></span></div>
+</section>
+
+<section class="card" id="t7">
+  <h2><span class="n">7</span>Opinion Post <small>Writing</small></h2>
+  <p class="inst">Is technology ruining Christmas? Write an opinion post for the school blog (120&ndash;150 words). Your teacher will read it.</p>
+  <ul class="check">
+    <li>Introduce the topic and give your opinion.</li>
+    <li>Give two arguments to support your opinion.</li>
+    <li>Mention one opposite view and answer it.</li>
+    <li>Use at least three linking words (e.g. however, moreover, on the other hand).</li>
+    <li>Finish with a short conclusion.</li>
+  </ul>
+  <textarea id="essay" placeholder="Is technology ruining Christmas? In my opinion, ..."></textarea>
+  <div class="small" style="margin-top:6px">Words: <span class="wc" id="wc">0</span></div>
+</section>
+
+<div class="card" style="text-align:center">
+  <h2 style="justify-content:center">&#127881; Finished?</h2>
+  <p class="inst">Press the button. A new HTML file with all your answers will be downloaded. Send this file to your teacher.</p>
+  <button class="btn" id="saveBtn2" type="button">&#128190; Save my answers</button>
+  <button class="btn ghost" id="resetBtn" type="button">Start again</button>
+  <p class="small" id="saved-at"></p>
+</div>
+<footer>Merry Christmas and happy coding! &#127877;</footer>
+</div>
+
+<script id="saved" type="application/json">{}</script>
+
+<script>
+(function(){
+"use strict";
+var BASE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+var LS='xmas-worksheet-b2-v1';
+var savedEl=document.getElementById('saved');
+var S={name:'',v:{},built:{},checked:{},essay:'',savedAt:''};
+var embedded={};
+try{embedded=JSON.parse(savedEl.textContent||'{}');}catch(e){}
+if(embedded&&Object.keys(embedded).length){S=Object.assign(S,embedded);}
+else{try{var ls=localStorage.getItem(LS);if(ls){S=Object.assign(S,JSON.parse(ls));}}catch(e){}}
+
+var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
+
+/* ---------- DATA ---------- */
+var T1={opts:["bandwidth","festive","glitch","outage","reboot","scam","stocking filler","tinsel"],
+defs:[["A small, unexpected fault that makes a system work badly for a short time","glitch"],
+["A small, inexpensive gift that completes a set of main presents","stocking filler"],
+["A dishonest trick that aims to steal money or passwords","scam"],
+["Cheerful and typical of the Christmas season","festive"],
+["The maximum amount of data that can be sent over a network in a given time","bandwidth"],
+["To switch a device off and on again in order to fix a problem","reboot"]]};
+
+var T2=[
+["If I ___ the prices earlier, I would have saved a lot of money.",["checked","had checked","would check"],"had checked"],
+["I wish I ___ so much money on presents last year.",["didn't spend","hadn't spent","wouldn't spend"],"hadn't spent"],
+["The new server ___ by our team before the holidays.",["will install","will have been installed","has installing"],"will have been installed"],
+["Not only ___ the website crash, but it also lost all the orders.",["did","has","was"],"did"],
+["She suggested ___ a digital Advent calendar for the class.",["to create","creating","create"],"creating"],
+["My cousin, ___ works in cybersecurity, gave me this tip.",["which","who","whose"],"who"],
+["He denied ___ the password to anyone.",["to give","having given","to have given"],"having given"],
+["You ___ have left the router on all night; look at this electricity bill!",["shouldn't","mustn't","wouldn't"],"shouldn't"]];
+
+var T3=[
+["Despite of the bad Wi-Fi, we finished the video call.",["In spite the bad Wi-Fi, we finished the video call.","Despite the bad Wi-Fi, we finished the video call.","Although of the bad Wi-Fi, we finished the video call."],1],
+["The informations on the website were completely out of date.",["The information on the website was completely out of date.","The informations on the website was completely out of date.","The information on the website were completely out of date."],0],
+["If I would have known about the scam, I wouldn't have clicked the link.",["If I knew about the scam, I wouldn't have clicked the link.","If I would know about the scam, I wouldn't click the link.","If I had known about the scam, I wouldn't have clicked the link."],2],
+["She is looking forward to receive her new laptop.",["She is looking forward receiving her new laptop.","She is looking forward to receiving her new laptop.","She looks forward to receive her new laptop."],1],
+["I'd rather to stay at home than go to the Christmas party.",["I'd rather stay at home than go to the Christmas party.","I'd rather staying at home than going to the Christmas party.","I'd rather to stay at home than going to the Christmas party."],0]];
+
+var W=[
+{t:["I","would","files.","Had","my","the","about","known","I","up","have","backed","update,"],a:"Had I known about the update, I would have backed up my files."},
+{t:["be","Eve.","expected","The","before","are","presents","Christmas","to","delivered"],a:"The presents are expected to be delivered before Christmas Eve."},
+{t:["than","working.","the","No","stopped","we","tree","sooner","lights","had","the","decorated"],a:"No sooner had we decorated the tree than the lights stopped working."},
+{t:["midnight.","rather","your","I","didn't","before","would","presents","you","open"],a:"I would rather you didn't open your presents before midnight."}];
+
+var T5=[
+["Most young Europeans still prefer to send Christmas cards by post.","false"],
+["Some families use a webcam so that relatives abroad can watch the gifts being opened.","true"],
+["Retailers made their websites simpler because of mobile orders.","true"],
+["Fake delivery messages are the least common kind of scam.","false"],
+["All critics agree that technology improves family relationships.","false"],
+["Some companies teach customers to check web addresses carefully.","true"]];
+
+var T6=[
+["Knwjbfqq","firewall","a security system that blocks unwanted network traffic"],
+["Jshwduynts","encryption","turning data into secret code"],
+["Kjxynaj","festive","joyful, connected with celebrations"],
+["Xtkybfwj","software","programs that run on a computer"]];
+
+/* ---------- ANSWERS / IDS ---------- */
+var ANS={},IDS={t1:[],t2:[],t3:[],t4:[],t5:[],t6:[]};
+T1.defs.forEach(function(d,i){var id='t1_'+i;IDS.t1.push(id);ANS[id]=d[1];});
+T2.forEach(function(q,i){var id='t2_'+i;IDS.t2.push(id);ANS[id]=q[2];});
+T3.forEach(function(q,i){var id='t3_'+i;IDS.t3.push(id);ANS[id]=q[1][q[2]];});
+W.forEach(function(w,i){var id='t4_'+i;IDS.t4.push(id);ANS[id]=w.a;});
+T5.forEach(function(q,i){var id='t5_'+i;IDS.t5.push(id);ANS[id]=q[1];});
+T6.forEach(function(q,i){var id='t6_'+i;IDS.t6.push(id);ANS[id]=q[1];});
+var TIDS=['t1','t2','t3','t4','t5','t6'];
+var MAX=0;TIDS.forEach(function(t){MAX+=IDS[t].length;});
+document.getElementById('max').textContent=MAX;
+
+function isOk(id){
+  var a=ANS[id];
+  if(id.indexOf('t4_')===0){
+    var w=W[+id.split('_')[1]],idx=S.built[id]||[];
+    return idx.length===w.t.length&&idx.map(function(k){return w.t[k];}).join(' ')===a;
+  }
+  return String(S.v[id]||'').trim().toLowerCase()===a.toLowerCase();
+}
+
+/* ---------- RENDER ---------- */
+function mk(task){return S.checked[task]?'':'';}
+function item(task,id,inner){
+  var cls='';
+  if(S.checked[task]){cls=isOk(id)?' ok':' bad';}
+  return '<div class="item'+cls+'" data-id="'+id+'">'+inner+'<span class="mk"></span></div>';
+}
+function sel(id,opts,long){
+  var v=S.v[id]||'';
+  return '<select'+(long?' class="long"':'')+' data-k="'+id+'"><option value="">choose...</option>'+
+    opts.map(function(o){return '<option value="'+esc(o)+'"'+(o===v?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select>';
+}
+function r1(){return T1.defs.map(function(d,i){var id='t1_'+i;
+  return item('t1',id,'<span class="num">'+(i+1)+'</span><span class="def">'+esc(d[0])+'</span>'+sel(id,T1.opts));}).join('');}
+function r2(){return T2.map(function(q,i){var id='t2_'+i,p=q[0].split('___');
+  return item('t2',id,'<span class="num">'+(i+1)+'</span><span class="def">'+esc(p[0])+sel(id,q[1])+esc(p[1])+'</span>');}).join('');}
+function r3(){return T3.map(function(q,i){var id='t3_'+i;
+  return item('t3',id,'<div class="bug">'+esc(q[0])+'</div>'+sel(id,q[1],true));}).join('');}
+function r4(){return W.map(function(w,i){var id='t4_'+i,ch=S.built[id]||[],used={};
+  ch.forEach(function(k){used[k]=1;});
+  var line=ch.map(function(k){return '<button type="button" class="chip on" data-w="'+id+'" data-i="'+k+'" data-act="rm">'+esc(w.t[k])+'</button>';}).join('')||'<span class="ph">Tap the words in the correct order...</span>';
+  var bank=w.t.map(function(t,k){return used[k]?'':'<button type="button" class="chip" data-w="'+id+'" data-i="'+k+'" data-act="add">'+esc(t)+'</button>';}).join('');
+  return item('t4',id,'<div class="wb"><div class="line">'+line+'</div><div class="bank">'+bank+'</div><button type="button" class="mini" data-clear="'+id+'">clear</button></div>');}).join('');}
+function r5(){return T5.map(function(q,i){var id='t5_'+i,v=S.v[id]||'';
+  var tf='<span class="tf"><label><input type="radio" name="'+id+'" data-k="'+id+'" value="true"'+(v==='true'?' checked':'')+'>True</label>'+
+         '<label><input type="radio" name="'+id+'" data-k="'+id+'" value="false"'+(v==='false'?' checked':'')+'>False</label></span>';
+  return item('t5',id,'<span class="num">'+(i+1)+'</span><span class="def">'+esc(q[0])+'</span>'+tf);}).join('');}
+function r6(){return T6.map(function(q,i){var id='t6_'+i;
+  return item('t6',id,'<span class="num">'+(i+1)+'</span><span class="coded">'+esc(q[0])+'</span><input type="text" data-k="'+id+'" value="'+esc(S.v[id]||'')+'" placeholder="decoded word" autocomplete="off" autocapitalize="off" spellcheck="false" size="14"><span class="hint">Hint: '+esc(q[2])+'</span>');}).join('');}
+var R={t1:r1,t2:r2,t3:r3,t4:r4,t5:r5,t6:r6};
+
+function renderTask(t){document.getElementById('items-'+t).innerHTML=R[t]();setFb(t);}
+function setFb(t){
+  var el=document.getElementById('fb-'+t);
+  if(!S.checked[t]){el.textContent='';el.className='fb';return;}
+  var n=IDS[t].filter(isOk).length,tot=IDS[t].length;
+  if(n===tot){el.textContent='\uD83C\uDF89 Perfect! '+n+'/'+tot;el.className='fb good';}
+  else if(n*2>=tot){el.textContent='Good job! '+n+'/'+tot+' - fix the red ones and check again.';el.className='fb mid';}
+  else{el.textContent='Keep trying! '+n+'/'+tot+' - read again and change the red ones.';el.className='fb low';}
+}
+function rankOf(s){return s>=29?'\uD83C\uDF85 Santa\u2019s CTO':s>=22?'\uD83E\uDDD1\u200D\uD83D\uDCBB Senior Developer Elf':s>=12?'\uD83E\uDDDD Code Elf':'\uD83C\uDF81 Junior Elf';}
+function updateScore(){
+  var s=0,c=0;
+  TIDS.forEach(function(t){if(S.checked[t]){c++;s+=IDS[t].filter(isOk).length;}});
+  document.getElementById('score').textContent=s;
+  document.getElementById('pbar').style.width=(s/MAX*100)+'%';
+  document.getElementById('rank').textContent=rankOf(s);
+  document.getElementById('nchk').textContent=c;
+}
+function persist(){try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}}
+function taskOf(id){return id.split('_')[0];}
+function touched(t){
+  if(S.checked[t]){
+    S.checked[t]=false;
+    var items=document.querySelectorAll('#items-'+t+' .item');
+    for(var i=0;i<items.length;i++){items[i].classList.remove('ok','bad');}
+    setFb(t);updateScore();
+  }
+}
+
+/* ---------- EVENTS ---------- */
+document.addEventListener('change',function(e){
+  var k=e.target.getAttribute&&e.target.getAttribute('data-k');
+  if(!k||e.target.type==='text')return;
+  S.v[k]=e.target.value;touched(taskOf(k));persist();
+});
+document.addEventListener('input',function(e){
+  var el=e.target;
+  if(el.id==='name'){S.name=el.value;persist();return;}
+  if(el.id==='essay'){S.essay=el.value;countWords();persist();return;}
+  var k=el.getAttribute&&el.getAttribute('data-k');
+  if(k&&el.type==='text'){S.v[k]=el.value;touched(taskOf(k));persist();}
+});
+document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('button'):null;
+  if(!b)return;
+  var id,t;
+  if(b.hasAttribute('data-check')){
+    t=b.getAttribute('data-check');S.checked[t]=true;renderTask(t);updateScore();persist();return;
+  }
+  if(b.hasAttribute('data-act')){
+    id=b.getAttribute('data-w');var i=+b.getAttribute('data-i');
+    var arr=S.built[id]||[];
+    if(b.getAttribute('data-act')==='add'){arr=arr.concat([i]);}
+    else{arr=arr.filter(function(x){return x!==i;});}
+    S.built[id]=arr;touched('t4');renderTask('t4');persist();return;
+  }
+  if(b.hasAttribute('data-clear')){
+    id=b.getAttribute('data-clear');S.built[id]=[];touched('t4');renderTask('t4');persist();return;
+  }
+  if(b.id==='saveBtn'||b.id==='saveBtn2'){save();return;}
+  if(b.id==='resetBtn'){
+    if(confirm('Delete all your answers and start again?')){
+      S={name:'',v:{},built:{},checked:{},essay:'',savedAt:''};
+      try{localStorage.removeItem(LS);}catch(err){}
+      initAll();
+    }
+  }
+});
+
+function countWords(){
+  var w=(S.essay||'').trim().split(/\s+/).filter(Boolean).length;
+  var el=document.getElementById('wc');
+  el.textContent=w;
+  el.className='wc'+(w>=120&&w<=150?' okc':(w>150?' bad':''));
+}
+
+/* ---------- SAVE (embeds answers in a new copy of this HTML file) ---------- */
+function save(){
+  S.savedAt=new Date().toLocaleString();
+  var json=JSON.stringify(S).replace(/</g,'\\u003c');
+  var html=BASE.replace(/(<script id="saved" type="application\/json">)[\s\S]*?(<\/script>)/,function(m,a,b){return a+json+b;});
+  var blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  var nm=(S.name||'student').replace(/[^A-Za-z0-9\u00C0-\u017F _-]/g,'').trim().replace(/ +/g,'_')||'student';
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='Christmas_Worksheet_B2_'+nm+'.html';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},3000);
+  persist();showSaved();
+  document.getElementById('msg').textContent='\u2705 Saved! Look for the downloaded file and send it to your teacher.';
+}
+function showSaved(){document.getElementById('saved-at').textContent=S.savedAt?'Last saved: '+S.savedAt:'';}
+
+/* ---------- INIT ---------- */
+function initAll(){
+  document.getElementById('name').value=S.name||'';
+  document.getElementById('essay').value=S.essay||'';
+  TIDS.forEach(renderTask);
+  countWords();updateScore();showSaved();
+  document.getElementById('msg').textContent='';
+}
+initAll();
+
+/* snow */
+(function(){
+  var flakes=['\u2744','\u2745','\u2746'];
+  for(var i=0;i<28;i++){
+    var f=document.createElement('span');f.className='flake';
+    f.textContent=flakes[i%3];
+    f.style.left=(Math.random()*100)+'vw';
+    f.style.fontSize=(10+Math.random()*16)+'px';
+    f.style.animationDuration=(9+Math.random()*12)+'s';
+    f.style.animationDelay=(-Math.random()*20)+'s';
+    document.body.appendChild(f);
+  }
+})();
+})();
+</script>
+</body>
+</html>
